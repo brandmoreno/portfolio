@@ -10,7 +10,7 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://brandmoreno.github.io/portfolio/">
 
-  <!-- Open Graph / Social Sharing (LinkedIn & WhatsApp Preview) -->
+  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Brandon Moreno — Full Stack Java Developer">
   <meta property="og:description" content="Layered REST APIs with Java 21, Spring Boot, Spring Security (JWT) & MySQL. Bilingual (EN / ES) with 5+ years in international operations.">
@@ -97,28 +97,17 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
 
     .wrap {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 0 clamp(18px, 4vw, 56px);
+      padding: 0 clamp(16px, 4vw, 56px);
     }
 
-    .mono {
-      font-family: 'JetBrains Mono', ui-monospace, monospace;
-    }
-
-    .mute {
-      color: var(--mute);
-    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .mute { color: var(--mute); }
 
     /* Navigation */
     .nav-bar {
@@ -234,18 +223,14 @@
     }
 
     .btn:hover,
-    .btn:focus-visible {
-      transform: translateY(-1px);
-    }
+    .btn:focus-visible { transform: translateY(-1px); }
 
     .btn-primary {
       background: var(--ink);
       color: #FFFFFF;
     }
 
-    .btn-primary:hover {
-      background: #2A2A2A;
-    }
+    .btn-primary:hover { background: #2A2A2A; }
 
     .btn-ghost {
       background: transparent;
@@ -304,13 +289,8 @@
       letter-spacing: -0.04em;
     }
 
-    h1 span {
-      display: block;
-    }
-
-    h1 span + span {
-      padding-left: 10%;
-    }
+    h1 span { display: block; }
+    h1 span + span { padding-left: 10%; }
 
     .lede {
       max-width: 54ch;
@@ -406,7 +386,7 @@
     /* Sections */
     .section {
       padding-block: 72px;
-      scroll-margin-top: 76px;
+      scroll-margin-top: calc(var(--nav-h) + 16px);
     }
 
     .sec-head {
@@ -443,9 +423,7 @@
       align-items: start;
     }
 
-    .about-copy p + p {
-      margin-top: 14px;
-    }
+    .about-copy p + p { margin-top: 14px; }
 
     .lang-card {
       background: var(--surface);
@@ -462,10 +440,7 @@
       margin-bottom: 14px;
     }
 
-    .lang-list {
-      list-style: none;
-      padding: 0;
-    }
+    .lang-list { list-style: none; padding: 0; }
 
     .lang-list li {
       display: flex;
@@ -476,13 +451,8 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .lang-list li:last-child {
-      border-bottom: 0;
-    }
-
-    .lang-name {
-      font-weight: 600;
-    }
+    .lang-list li:last-child { border-bottom: 0; }
+    .lang-name { font-weight: 600; }
 
     .lang-level {
       font-family: 'JetBrains Mono', monospace;
@@ -497,13 +467,8 @@
       color: var(--band-ink);
     }
 
-    .band .sec-head {
-      border-bottom-color: #323232;
-    }
-
-    .band .sec-label {
-      color: #A0A09C;
-    }
+    .band .sec-head { border-bottom-color: #323232; }
+    .band .sec-label { color: #A0A09C; }
 
     .skills-grid {
       display: grid;
@@ -544,9 +509,9 @@
     }
 
     /* =========================================================
-       PROJECTS — 3D COVERFLOW CAROUSEL (LOGO + PROJECT NAME ONLY)
+       PROJECTS — 3D COVERFLOW CAROUSEL
        ========================================================= */
-.coverflow-wrapper {
+    .coverflow-wrapper {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -576,17 +541,9 @@
       transition: color 0.2s ease;
     }
 
-    .cf-nav-tab strong {
-      font-weight: 700;
-    }
-
-    .cf-nav-tab:hover {
-      color: var(--ink);
-    }
-
-    .cf-nav-tab.is-active {
-      color: var(--accent);
-    }
+    .cf-nav-tab strong { font-weight: 700; }
+    .cf-nav-tab:hover { color: var(--ink); }
+    .cf-nav-tab.is-active { color: var(--accent); }
 
     .cf-nav-tab.is-active::after {
       content: "";
@@ -694,7 +651,6 @@
       background: radial-gradient(circle at 50% 25%, #164A28 0%, #0C1F13 100%);
     }
 
-    /* Logo mejorado: sin borde blanco residual, bordes redondeados limpios y brillo sutil */
     .cf-logo {
       width: 82px;
       height: 82px;
@@ -775,7 +731,9 @@
     .cf-arrow.prev { left: 18px; }
     .cf-arrow.next { right: 18px; }
 
-    /* Expandable Detailed Project Drawer */
+    /* =========================================================
+       EXPANDABLE PROJECT DETAIL DRAWER (ÚNICA FUENTE DE VERDAD)
+       ========================================================= */
     .project-detail-drawer {
       margin-top: 22px;
     }
@@ -788,6 +746,9 @@
       display: none;
       grid-template-columns: 1.05fr 0.95fr;
       overflow: hidden;
+      min-width: 0;
+      max-width: 100%;
+      scroll-margin-top: calc(var(--nav-h) + 20px);
       animation: drawerReveal 0.3s ease;
     }
 
@@ -800,34 +761,34 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Botón de cerrar prominente en la esquina superior derecha */
     .close-detail-btn {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 30;
-      width: 36px;
-      height: 36px;
+      top: 12px;
+      right: 12px;
+      z-index: 50;
+      width: 32px;
+      height: 32px;
       border-radius: 6px;
-      background: var(--bg);
-      border: 1px solid #A8A8A3;
-      color: var(--ink);
+      background: #FFFFFF;
+      border: 1px solid #9C9C97;
+      color: #161616;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem;
-      font-weight: 600;
-      display: inline-flex;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      transition: all 0.18s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
     }
 
     .close-detail-btn:hover {
-      background: var(--ink);
+      background: #161616;
       color: #FFFFFF;
-      border-color: var(--ink);
-      transform: scale(1.05);
+      border-color: #161616;
+      transform: scale(1.06);
     }
 
     .proj-visual {
@@ -838,9 +799,12 @@
       justify-content: space-between;
       gap: 16px;
       border-right: 1px solid var(--line);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .browser-frame {
+      width: 100%;
       border-radius: 4px;
       overflow: hidden;
       border: 1px solid #32322F;
@@ -849,16 +813,22 @@
     }
 
     .browser-bar {
-      height: 26px;
+      min-height: 28px;
       background: #242421;
       border-bottom: 1px solid #32322F;
-      padding: 0 10px;
+      padding: 4px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
 
-    .browser-dots { display: flex; gap: 5px; }
+    .browser-dots {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .browser-dots span {
       width: 7px;
       height: 7px;
@@ -870,19 +840,27 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.65rem;
       color: #8E8E89;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .proj-stage {
+      width: 100%;
       aspect-ratio: 16 / 10;
       background: #121211;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .proj-stage img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: top left;
+      object-fit: contain;
+      object-position: center;
       transition: transform 0.35s ease;
     }
 
@@ -893,18 +871,20 @@
     .thumb-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
+      width: 100%;
     }
 
     .thumb-btn {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
-      padding: 5px 11px;
+      padding: 6px 11px;
       background: transparent;
       color: #A8A8A2;
       border: 1px solid #343430;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
 
@@ -922,21 +902,22 @@
 
     .proj-body {
       padding: clamp(24px, 3.2vw, 36px);
-      padding-top: 44px; /* Espacio superior para no solaparse con el botón ✕ */
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
+      gap: 20px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .proj-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding-right: 36px;
+      justify-content: flex-start;
+      gap: 10px;
+      padding-right: 40px;
+      margin-bottom: 12px;
     }
 
     .proj-num {
@@ -954,22 +935,6 @@
       background: rgba(29, 78, 216, 0.08);
       color: var(--accent);
       font-weight: 500;
-    }
-
-    .close-detail-btn {
-      background: transparent;
-      border: 1px solid var(--line);
-      color: var(--mute);
-      border-radius: 4px;
-      padding: 2px 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-
-    .close-detail-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
     }
 
     .proj-title {
@@ -1061,21 +1026,9 @@
       margin-bottom: 8px;
     }
 
-    .exp-role {
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-
-    .exp-company {
-      color: #B8B8B4;
-      font-size: 0.92rem;
-    }
-
-    .exp-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: #A0A09C;
-    }
+    .exp-role { font-size: 1.08rem; font-weight: 700; }
+    .exp-company { color: #B8B8B4; font-size: 0.92rem; }
+    .exp-date { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #A0A09C; }
 
     .exp-bullets {
       padding-left: 18px;
@@ -1084,9 +1037,7 @@
       margin-top: 8px;
     }
 
-    .exp-bullets li + li {
-      margin-top: 6px;
-    }
+    .exp-bullets li + li { margin-top: 6px; }
 
     .exp-extra {
       margin-top: 18px;
@@ -1126,28 +1077,10 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .edu-entry:last-child {
-      border-bottom: 0;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .edu-entry strong {
-      display: block;
-      font-size: 0.98rem;
-    }
-
-    .edu-entry span {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--mute);
-    }
-
-    .edu-entry time {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--mute);
-    }
+    .edu-entry:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .edu-entry strong { display: block; font-size: 0.98rem; }
+    .edu-entry span { display: block; font-size: 0.88rem; color: var(--mute); }
+    .edu-entry time { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--mute); }
 
     /* Contact & Footer */
     .contact-box {
@@ -1179,9 +1112,7 @@
       align-items: center;
     }
 
-    .contact-methods a:hover {
-      border-color: var(--ink);
-    }
+    .contact-methods a:hover { border-color: var(--ink); }
 
     footer {
       border-top: 1px solid var(--line);
@@ -1194,6 +1125,9 @@
       color: var(--mute);
     }
 
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
     @media (max-width: 960px) {
       .hero-grid,
       .proj-card.is-open,
@@ -1205,19 +1139,15 @@
       .proj-visual {
         border-right: 0;
         border-bottom: 1px solid var(--line);
+        padding-top: 54px; /* Espacio para que el botón ✕ no tape la barra del navegador */
       }
-      .photo-card {
-        max-width: 320px;
+      .proj-top {
+        padding-right: 0;
       }
-      .diff-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-      .cf-card[data-pos="right"] {
-        transform: translate3d(165px, 0, -90px) rotateY(-28deg) scale(0.8);
-      }
-      .cf-card[data-pos="left"] {
-        transform: translate3d(-165px, 0, -90px) rotateY(28deg) scale(0.8);
-      }
+      .photo-card { max-width: 320px; }
+      .diff-grid { grid-template-columns: 1fr 1fr; }
+      .cf-card[data-pos="right"] { transform: translate3d(165px, 0, -90px) rotateY(-28deg) scale(0.8); }
+      .cf-card[data-pos="left"] { transform: translate3d(-165px, 0, -90px) rotateY(28deg) scale(0.8); }
     }
 
     @media (max-width: 820px) {
@@ -1231,100 +1161,24 @@
         border-bottom: 1px solid var(--line);
         flex-direction: column;
         align-items: flex-start;
-        padding: 18px clamp(18px, 4vw, 56px);
+        padding: 18px clamp(16px, 4vw, 56px);
         gap: 10px;
       }
-      .nav-links.open {
-        display: flex;
-      }
-      .menu-toggle {
-        display: inline-block;
-      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-block; }
     }
 
     @media (max-width: 520px) {
-      .diff-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-controls .btn {
-        display: none;
-      }
-      .cf-card {
-        width: 210px;
-        height: 215px;
-      }
-      .cf-card[data-pos="right"] {
-        transform: translate3d(125px, 0, -100px) rotateY(-30deg) scale(0.76);
-      }
-      .cf-card[data-pos="left"] {
-        transform: translate3d(-125px, 0, -100px) rotateY(30deg) scale(0.76);
-      }
+      .diff-grid { grid-template-columns: 1fr; }
+      .nav-controls .btn { display: none; }
+      .cf-card { width: 210px; height: 215px; }
+      .cf-card[data-pos="right"] { transform: translate3d(125px, 0, -100px) rotateY(-30deg) scale(0.76); }
+      .cf-card[data-pos="left"] { transform: translate3d(-125px, 0, -100px) rotateY(30deg) scale(0.76); }
+      .proj-visual { padding: 52px 12px 16px; }
+      .proj-body { padding: 20px 14px; }
+      .thumb-strip { gap: 6px; }
+      .thumb-btn { font-size: 0.68rem; padding: 6px 10px; }
     }
-
-    .proj-card {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  display: none;
-  grid-template-columns: 1.05fr 0.95fr;
-  overflow: hidden;
-  animation: drawerReveal 0.3s ease;
-}
-
-.proj-card.is-open {
-  display: grid;
-}
-
-/* 2. Botón de cerrar anclado en la esquina superior derecha del recuadro */
-.close-detail-btn {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 50;
-  width: 34px;
-  height: 34px;
-  border-radius: 6px;
-  background: #FFFFFF;
-  border: 1px solid #9C9C97;
-  color: #161616;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
-}
-
-.close-detail-btn:hover {
-  background: #161616;
-  color: #FFFFFF;
-  border-color: #161616;
-  transform: scale(1.06);
-}
-
-/* 3. Espacio reservado a la derecha para que el texto no toque el botón */
-.proj-body {
-  padding: 28px 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.proj-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  padding-right: 46px; /* Evita que choque con la X de la esquina */
-  margin-bottom: 12px;
-}
   </style>
 </head>
 <body>
@@ -1455,7 +1309,7 @@
       <div class="wrap">
         <div class="sec-head">
           <span class="sec-label">02 / TECHNICAL SKILLS</span>
-          <h2 class="sec-title" data-i18n="skills_title">Stack & Engineering Toolkit</h2>
+          <h2 class="sec-title" data-i18n="skills_title">Stack & Development Toolkit</h2>
         </div>
 
         <div class="skills-grid">
@@ -1525,19 +1379,16 @@
       </div>
 
       <div class="coverflow-wrapper">
-        <!-- Top Selector Tabs -->
         <div class="coverflow-topbar" role="tablist" aria-label="Project selector">
           <button type="button" class="cf-nav-tab is-active" data-cf-index="0">01 · <strong>SkillUp</strong></button>
           <button type="button" class="cf-nav-tab" data-cf-index="1">02 · <strong>Doable</strong></button>
         </div>
 
-        <!-- 3D Coverflow Stage -->
         <div class="coverflow-stage">
           <button type="button" class="cf-arrow prev" id="cfPrevBtn" aria-label="Previous project">←</button>
           <button type="button" class="cf-arrow next" id="cfNextBtn" aria-label="Next project">→</button>
 
           <div class="coverflow-cards" id="cfCardsContainer">
-            <!-- CARD 01: SKILLUP (Logo + Name Only) -->
             <div class="cf-card theme-skillup" data-index="0" data-pos="center" data-detail="detail-proj-0" role="button" tabindex="0" aria-expanded="false" aria-controls="detail-proj-0">
               <div class="cf-logo">
                 <img src="./assets/skillup_icono.png" alt="SkillUp Logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%235833FF%22/><path d=%22M32 42v20c0 12 8 20 18 20s18-8 18-20V34l-11 11h7v17c0 6-3 10-7 10s-7-4-7-10V42H32z%22 fill=%22white%22/></svg>';">
@@ -1546,7 +1397,6 @@
               <span class="cf-cta" data-i18n="cf_cta_open">View Project ↓</span>
             </div>
 
-            <!-- CARD 02: DOABLE (Logo + Name Only) -->
             <div class="cf-card theme-doable" data-index="1" data-pos="right" data-detail="detail-proj-1" role="button" tabindex="0" aria-expanded="false" aria-controls="detail-proj-1">
               <div class="cf-logo">
                 <img src="./assets/doable-icon-512.png" alt="Doable Logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23144524%22/><circle cx=%2250%22 cy=%2250%22 r=%2226%22 fill=%22none%22 stroke=%22white%22 stroke-width=%226%22/><path d=%22M38 51l8 8 18-18%22 fill=%22none%22 stroke=%22%2386EFAC%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>';">
@@ -1558,7 +1408,7 @@
         </div>
       </div>
 
-      <!-- Expandable Detailed View Drawer (Opens on click) -->
+      <!-- Expandable Detailed View Drawer -->
       <div class="project-detail-drawer" id="projectDrawer">
         <!-- DETAIL 01: SKILLUP -->
         <article class="proj-card" id="detail-proj-0" role="region" aria-label="SkillUp details" itemscope itemtype="https://schema.org/SoftwareSourceCode">
@@ -1645,65 +1495,6 @@
               <div class="proj-top">
                 <span class="proj-num">PROJECT 02 · FULL STACK CRUD & OOP</span>
                 <span class="badge" data-i18n="do_badge">Spring Boot · MySQL</span>
-              </div>
-
-              <h3 class="proj-title" itemprop="name">Doable — Full Stack Task Planner</h3>
-
-              <p class="proj-summary" itemprop="description" data-i18n="do_summary">
-                Full-stack task management web application connecting an Object-Oriented JavaScript & Bootstrap UI with a Java / Spring Boot REST API and MySQL relational database.
-              </p>
-
-              <ul class="feat-list">
-                <li data-i18n="do_f1">End-to-end relational persistence in MySQL powered by Spring Boot REST endpoints</li>
-                <li data-i18n="do_f2">Modular OOP frontend architecture with instant DOM updates without page reloads</li>
-                <li data-i18n="do_f3">Client & server form validation with real-time task status lifecycle tracking</li>
-              </ul>
-
-              <ul class="stack-mini" aria-label="Doable technology stack">
-                <li itemprop="programmingLanguage">Java</li>
-                <li>Spring Boot</li>
-                <li itemprop="programmingLanguage">MySQL</li>
-                <li>REST API</li>
-                <li itemprop="programmingLanguage">JavaScript (OOP)</li>
-                <li>Bootstrap</li>
-              </ul>
-            </div>
-
-            <div class="proj-links">
-              <a class="btn btn-primary btn-sm" href="https://brandmoreno.github.io/planificador-de-tareas/" target="_blank" rel="noopener noreferrer" aria-label="Open Doable Live Demo" data-i18n="btn_demo">Live Demo ↗</a>
-              <a class="btn btn-ghost btn-sm" itemprop="codeRepository" href="https://github.com/brandmoreno/planificador-de-tareas" target="_blank" rel="noopener noreferrer" aria-label="View Doable Source Code on GitHub" data-i18n="btn_repo_doable">GitHub Repository ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- DETAIL 02: DOABLE -->
-        <article class="proj-card" id="detail-proj-1" role="region" aria-label="Doable details" itemscope itemtype="https://schema.org/SoftwareSourceCode">
-          <div class="proj-visual">
-            <div class="browser-frame">
-              <div class="browser-bar">
-                <div class="browser-dots"><span></span><span></span><span></span></div>
-                <span class="browser-url">doable.app / spring-boot-mysql</span>
-              </div>
-              <div class="proj-stage">
-                <img id="doableImg" src="./assets/4.png" alt="Doable Full Stack task management app built with Java Spring Boot, MySQL and Object-Oriented JavaScript" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22500%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23181816%22/><text x=%2250%25%22 y=%2246%25%22 fill=%22%23ECECEA%22 font-family=%22monospace%22 font-size=%2228%22 text-anchor=%22middle%22>DOABLE TASK PLANNER</text><text x=%2250%25%22 y=%2256%25%22 fill=%22%23888884%22 font-family=%22monospace%22 font-size=%2216%22 text-anchor=%22middle%22>Spring Boot · MySQL · OOP JS</text></svg>';">
-              </div>
-            </div>
-
-            <div class="thumb-strip" role="tablist" aria-label="Doable interface views">
-              <button type="button" class="thumb-btn" role="tab" aria-selected="true" data-target="doableImg" data-src="./assets/4.png" data-i18n="do_tab1">Kanban & Actions</button>
-              <button type="button" class="thumb-btn" role="tab" aria-selected="false" data-target="doableImg" data-src="./assets/5.png" data-i18n="do_tab2">Task Creation Form</button>
-              <button type="button" class="thumb-btn" role="tab" aria-selected="false" data-target="doableImg" data-src="./assets/6.png" data-i18n="do_tab3">Quick Form</button>
-            </div>
-          </div>
-
-          <div class="proj-body">
-            <div>
-              <div class="proj-top">
-                <span class="proj-num">PROJECT 02 · FULL STACK CRUD & OOP</span>
-                <div class="proj-top-right">
-                  <span class="badge" data-i18n="do_badge">Spring Boot · MySQL</span>
-                  <button type="button" class="close-detail-btn" data-close-drawer aria-label="Close project details">✕</button>
-                </div>
               </div>
 
               <h3 class="proj-title" itemprop="name">Doable — Full Stack Task Planner</h3>
@@ -1866,7 +1657,6 @@
       const btnEn = document.getElementById('btnEn');
       const btnEs = document.getElementById('btnEs');
 
-      // 1. Mobile Menu Toggle
       if (menuToggle && navLinks) {
         menuToggle.addEventListener('click', () => {
           const isOpen = navLinks.classList.toggle('open');
@@ -1874,7 +1664,6 @@
         });
       }
 
-      // 2. Smooth Section Navigation
       document.querySelectorAll('[data-scroll]').forEach(link => {
         link.addEventListener('click', (e) => {
           const targetId = link.getAttribute('data-scroll');
@@ -1887,9 +1676,7 @@
             history.replaceState(null, '', '#' + targetId);
 
             document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-            if (link.closest('.nav-links')) {
-              link.classList.add('active');
-            }
+            if (link.closest('.nav-links')) link.classList.add('active');
           }
           if (navLinks) {
             navLinks.classList.remove('open');
@@ -1898,7 +1685,6 @@
         });
       });
 
-      // 3. 3D Coverflow Carousel + Expandable Detail Drawer
       const cfCards = Array.from(document.querySelectorAll('.cf-card'));
       const cfTabs = Array.from(document.querySelectorAll('.cf-nav-tab'));
       const cfPrevBtn = document.getElementById('cfPrevBtn');
@@ -1913,13 +1699,9 @@
 
         cfCards.forEach((card, idx) => {
           let pos = 'hidden';
-          if (idx === activeIndex) {
-            pos = 'center';
-          } else if (idx === (activeIndex + 1) % total) {
-            pos = 'right';
-          } else if (idx === (activeIndex - 1 + total) % total) {
-            pos = 'left';
-          }
+          if (idx === activeIndex) pos = 'center';
+          else if (idx === (activeIndex + 1) % total) pos = 'right';
+          else if (idx === (activeIndex - 1 + total) % total) pos = 'left';
           card.setAttribute('data-pos', pos);
 
           const isExpanded = openDetailIndex === idx;
@@ -1927,52 +1709,36 @@
 
           const ctaEl = card.querySelector('.cf-cta');
           if (ctaEl) {
-            if (isExpanded) {
-              ctaEl.textContent = lang === 'es' ? 'Ocultar ↑' : 'Hide ↑';
-            } else {
-              ctaEl.textContent = lang === 'es' ? 'Ver Proyecto ↓' : 'View Project ↓';
-            }
+            ctaEl.textContent = isExpanded
+              ? (lang === 'es' ? 'Ocultar ↑' : 'Hide ↑')
+              : (lang === 'es' ? 'Ver Proyecto ↓' : 'View Project ↓');
           }
         });
 
-        cfTabs.forEach((tab, idx) => {
-          tab.classList.toggle('is-active', idx === activeIndex);
-        });
-
-        detailPanels.forEach((panel, idx) => {
-          panel.classList.toggle('is-open', idx === openDetailIndex);
-        });
+        cfTabs.forEach((tab, idx) => tab.classList.toggle('is-active', idx === activeIndex));
+        detailPanels.forEach((panel, idx) => panel.classList.toggle('is-open', idx === openDetailIndex));
       }
 
       function goToSlide(newIndex, autoOpen = false) {
         const total = cfCards.length;
         activeIndex = (newIndex + total) % total;
-        if (autoOpen) {
-          openDetailIndex = activeIndex;
-        } else if (openDetailIndex !== null) {
-          openDetailIndex = activeIndex;
-        }
+        if (autoOpen || openDetailIndex !== null) openDetailIndex = activeIndex;
         updateCoverflow();
       }
 
       cfCards.forEach((card, idx) => {
         card.addEventListener('click', () => {
           if (idx !== activeIndex) {
-            // Bring side card to center
             goToSlide(idx, openDetailIndex !== null);
           } else {
-            // Toggle detailed drawer for center card
             openDetailIndex = openDetailIndex === idx ? null : idx;
             updateCoverflow();
             if (openDetailIndex !== null) {
               const targetPanel = document.getElementById(card.getAttribute('data-detail'));
-              if (targetPanel) {
-                targetPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-              }
+              if (targetPanel) targetPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
           }
         });
-
         card.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -1981,20 +1747,12 @@
         });
       });
 
-      cfTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const idx = Number(tab.getAttribute('data-cf-index'));
-          goToSlide(idx, true);
-        });
+      cfTabs.forEach(tab => {
+        tab.addEventListener('click', () => goToSlide(Number(tab.getAttribute('data-cf-index')), true));
       });
 
-      if (cfPrevBtn) {
-        cfPrevBtn.addEventListener('click', () => goToSlide(activeIndex - 1));
-      }
-
-      if (cfNextBtn) {
-        cfNextBtn.addEventListener('click', () => goToSlide(activeIndex + 1));
-      }
+      if (cfPrevBtn) cfPrevBtn.addEventListener('click', () => goToSlide(activeIndex - 1));
+      if (cfNextBtn) cfNextBtn.addEventListener('click', () => goToSlide(activeIndex + 1));
 
       document.querySelectorAll('[data-close-drawer]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2003,24 +1761,19 @@
         });
       });
 
-      // Initialize positions
       updateCoverflow();
 
-      // 4. Inner Project Screenshot Switcher
       document.querySelectorAll('.thumb-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const imgId = btn.getAttribute('data-target');
+          const img = document.getElementById(btn.getAttribute('data-target'));
           const src = btn.getAttribute('data-src');
-          const img = document.getElementById(imgId);
           if (img && src) img.src = src;
 
-          const strip = btn.parentElement;
-          strip.querySelectorAll('.thumb-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+          btn.parentElement.querySelectorAll('.thumb-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
           btn.setAttribute('aria-selected', 'true');
         });
       });
 
-      // 5. Language Switcher (EN / ES) + Synced CV Download Paths
       const cvPaths = {
         en: './assets/CV-BrandonMoreno-Fullstack-Java-Developer.pdf',
         es: './assets/BrandonMoreno-CV-Desarrollador-Fullstack.pdf'
@@ -2056,7 +1809,7 @@
           lang_en_lvl: 'C1 · Advanced',
           lang_fr: 'French',
           lang_fr_lvl: 'B1 · TCF Certified',
-          skills_title: 'Stack & Engineering Toolkit',
+          skills_title: 'Stack & Development Toolkit',
           sk_meth: 'Methodologies & Ops',
           proj_title: 'Selected Software Projects',
           cf_cta_open: 'View Project ↓',
@@ -2114,7 +1867,7 @@
           diff_3_v: '-75% Tiempo Admin · 98% SLA',
           diff_4_k: 'Experiencia Global',
           diff_4_v: 'Operaciones en Colombia y Canadá',
-          about_title: 'De operaciones exigentes a ingeniería de software',
+          about_title: 'De operaciones exigentes a desarrollo de software',
           about_p1: 'Soy Desarrollador Full Stack Java bilingüe en Bogotá, Colombia, formado en Generation Colombia y Greystone College en Vancouver. Antes del desarrollo de software, trabajé en operaciones internacionales, análisis de riesgos y coordinación administrativa en Colombia y Canadá.',
           about_p2: 'Esa base operativa guía mi forma de programar: priorizo requisitos claros, validación de casos límite, flujos predecibles y mejoras medibles de procesos—ya sea optimizando registros administrativos o diseñando endpoints REST en capas con Spring Boot y MySQL.',
           lang_heading: 'Idiomas y Nivel',
@@ -2173,18 +1926,14 @@
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const key = el.getAttribute('data-i18n');
-          if (dict[key]) {
-            el.textContent = dict[key];
-          }
+          if (dict[key]) el.textContent = dict[key];
         });
 
         updateCoverflow();
 
         ['navCvBtn', 'heroCvBtn', 'footerCvBtn'].forEach(id => {
           const btn = document.getElementById(id);
-          if (btn && cvPaths[lang]) {
-            btn.setAttribute('href', cvPaths[lang]);
-          }
+          if (btn && cvPaths[lang]) btn.setAttribute('href', cvPaths[lang]);
         });
       }
 
